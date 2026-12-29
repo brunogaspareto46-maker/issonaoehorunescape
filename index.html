@@ -4,47 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>O Sino que Ainda Não Tocou</title>
+<title>Primoscape</title>
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#0b0a0d;color:#fff;font:bold 16px "Trebuchet MS",Verdana,sans-serif;text-shadow:1px 1px 0 #000;overflow-x:hidden}
-#cena{position:fixed;inset:0;width:100%;height:100%}main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 16px}
-h1{margin:0;text-align:center;font:bold clamp(30px,6vw,58px)/1.02 Georgia,"Times New Roman",serif;color:#e9b93c;text-shadow:0 2px 0 #7a4a0c,0 4px 0 #3c2206,0 8px 18px #000;text-wrap:balance;max-width:12em}
-form{width:min(440px,100%);padding:20px 26px 16px;border:3px solid #15120e;outline:2px solid #7c7263;outline-offset:-7px;background:#453d32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23a)'/%3E%3C/svg%3E");box-shadow:0 10px 40px #000}
-.t{margin:4px 0 14px;text-align:center;color:#ff0}label{display:flex;align-items:center;gap:10px;margin:0 0 10px}label span{width:58px}input{flex:1;min-width:0;padding:8px 10px;background:#1b1712;border:1px solid #7c7263;color:#ff0;font:inherit;text-shadow:none}
-button{display:block;width:170px;margin:16px auto 0;padding:11px;border:2px solid #15120e;background:linear-gradient(#77694f,#4d4333);box-shadow:inset 0 0 0 1px #9b8d70;color:#fff;font:inherit;text-shadow:inherit;cursor:pointer}button:hover:enabled{color:#ff0}button:disabled{opacity:.6}:focus-visible{outline:2px solid #ff0}
-#aviso{min-height:1.4em;margin:12px 0 0;text-align:center;color:#ff0}.p{margin:0;text-align:center;font-weight:normal;font-size:13px;color:#cfc4ab}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#23241f}
+#cena{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#palco{position:fixed;left:50%;top:50%;width:360px;height:200px;transform-origin:0 0;font:bold 13px "Trebuchet MS",Verdana,sans-serif;color:#fff;text-shadow:1px 1px 0 #000;text-align:center}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#palco>div,form{position:absolute;inset:0;padding:14px 24px 8px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}[hidden]{display:none!important}
+.t{margin:0;color:#ff0}.l{display:flex;gap:12px}button{min-width:146px;height:38px;padding:0 10px;border:3px solid #17171b;border-radius:2px;background:linear-gradient(#5b5b66,#3f3f49);box-shadow:inset 1px 1px 0 #83838f,inset -1px -1px 0 #2b2b32;color:#fff;font:inherit;text-shadow:inherit;cursor:pointer}button:hover:enabled{color:#ff0}button:disabled{opacity:.6}:focus-visible{outline:2px solid #ff0}
+label{display:flex;align-items:center;gap:8px;width:270px;text-align:left}label span{width:48px}input{flex:1;min-width:0;height:26px;padding:0 7px;background:rgba(15,15,19,.72);border:1px solid #17171b;box-shadow:0 1px 0 #72727e;color:#ff0;font:inherit;text-shadow:none}form button{min-width:120px;height:32px}
+#aviso{margin:0;min-height:1.2em;color:#ff0}.p{margin:0;font-weight:normal;font-size:10.5px;line-height:1.25;color:#dcdce2}
+#som{position:fixed;right:12px;bottom:12px;min-width:0;height:36px;font:bold 13px "Trebuchet MS",Verdana,sans-serif}
 </style>
 </head>
 <body>
 <canvas id="cena" aria-hidden="true"></canvas>
-<main>
-<h1>O Sino que Ainda Não Tocou</h1>
-<form id="f">
-<p class="t">Escreva seu nome e sua senha.</p>
-<label><span>Nome:</span><input id="n" name="username" autocomplete="username" maxlength="14" required autofocus></label>
+<main id="palco">
+<h1>Primoscape</h1>
+<div id="ola"><p class="t">Bem-vindo ao Primoscape</p><div class="l"><button id="novo">Sou novo</button><button id="tenho">Já tenho conta</button></div><p class="p" id="dica">Jogo particular entre amigos, sem ligação com a Jagex.</p></div>
+<form id="f" hidden>
+<p class="t" id="aviso" role="status">Escreva seu nome e sua senha do Primoscape.</p>
+<label><span>Nome:</span><input id="n" name="username" autocomplete="username" maxlength="14" required></label>
 <label><span>Senha:</span><input id="s" name="password" type="password" autocomplete="current-password" required></label>
-<button id="b">Entrar</button>
-<p id="aviso" role="status"></p>
-<p class="p">Jogo particular entre amigos, sem ligação com a Jagex. Não use sua conta do RuneScape aqui.</p>
+<div class="l"><button id="b">Entrar</button><button type="button" id="volta">Voltar</button></div>
+<p class="p">Não use aqui sua conta do RuneScape. Este jogo não tem ligação com a Jagex.</p>
 </form>
 </main>
+<button id="som" aria-pressed="true">Música: ligada</button>
 <script>
-// Cenário: castelo à noite, sino e duas tochas
+// Cenário desenhado por código: corredor de pedra, colunas, braseiros, placa e letreiro
 (() => {
-  const c = document.getElementById('cena'), g = c.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let L, A, F = [], fundo;
-  const pinta = () => {
-    L = c.width = innerWidth; A = c.height = innerHeight; fundo = document.createElement('canvas'); fundo.width = L; fundo.height = A; const f = fundo.getContext('2d'), r = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(77), ceu = f.createLinearGradient(0, 0, 0, A);
-    ceu.addColorStop(0, '#0c1022'); ceu.addColorStop(.65, '#2b2430'); ceu.addColorStop(1, '#4a2c20'); f.fillStyle = ceu; f.fillRect(0, 0, L, A); f.fillStyle = '#cdd4ea'; for (let i = 0; i < 140; i++) f.fillRect(r() * L, r() * A * .6, 1 + r(), 1 + r());
-    f.fillStyle = '#15131b'; const b = A * .72, m = L / 2, u = Math.min(A / 9, L / 9), torre = (x, w, h) => { f.fillRect(x - w / 2, b - h, w, h + A); for (let i = 0; i < 4; i++) f.fillRect(x - w / 2 - 4 + i * (w + 8) / 4 * 1.06, b - h - u * .22, (w + 8) / 6, u * .3); f.fillRect(x - w / 2 - 4, b - h, w + 8, u * .14); };
-    torre(m, u * 7, u * 1.6); for (const k of [-1, 1]) { torre(m + k * u * 3.4, u * 1.3, u * 3.4); torre(m + k * u * 1.6, u, u * 4.6); } f.fillStyle = '#d98a2b'; for (const k of [-3.4, -1.6, 1.6, 3.4]) f.fillRect(m + k * u - 3, b - u * 2.4, 6, 14);
-    f.fillStyle = '#0d0c10'; f.fillRect(0, A * .86, L, A); const w = Math.max(24, Math.min(150, L * .13)); for (const x0 of [0, L - w]) for (let y = 0, i = 0; y < A; y += 34, i++) for (let x = -(i % 2) * 28; x < w; x += 56) { const v = 38 + r() * 20; f.fillStyle = `rgb(${v + 6},${v + 2},${v - 4})`; const a = Math.max(0, x), z = Math.min(w, x + 54); if (z > a) f.fillRect(x0 + a, y, z - a, 32); }
-    F = [w / 2, L - w / 2].map(x => ({ x, y: A * .46, p: [], w })); for (const t of F) { f.fillStyle = '#3a2410'; f.fillRect(t.x - 6, t.y, 12, 90); f.fillStyle = '#1b1712'; f.fillRect(t.x - 14, t.y - 6, 28, 16); }
-  };
-  const passo = () => {
-    if (!c.isConnected) return; g.globalCompositeOperation = 'source-over'; g.drawImage(fundo, 0, 0); g.globalCompositeOperation = 'lighter';
-    for (const t of F) { const e = 200 + Math.random() * 16, h = g.createRadialGradient(t.x, t.y - 30, 0, t.x, t.y - 30, e); h.addColorStop(0, 'rgba(255,140,40,.42)'); h.addColorStop(1, 'rgba(255,90,10,0)'); g.fillStyle = h; g.fillRect(t.x - e, t.y - e - 30, e * 2, e * 2); const k = Math.min(1, t.w / 90); for (let i = 0; i < 3; i++) t.p.push({ x: (Math.random() - .5) * 26 * k, y: 0, v: 1.4 + Math.random() * 1.8, i: 1 }); t.p = t.p.filter(p => (p.i -= .026) > 0); for (const p of t.p) { p.y -= p.v; p.x *= .975; g.fillStyle = `rgba(255,${60 + p.i * 130 | 0},${p.i * 40 | 0},${p.i * .3})`; g.beginPath(); g.arc(t.x + p.x + Math.sin(p.y / 12) * 3, t.y - 6 + p.y, 4 + p.i * 12 * k, 0, 7); g.fill(); } }
-  };
-  pinta(); addEventListener('resize', () => { if (c.isConnected) { pinta(); passo(); } }); for (let i = 0; i < 50; i++) passo(); if (!calmo) { let u = 0; const laco = t => { if (!c.isConnected) return; if (t - u > 32) { u = t; passo(); } requestAnimationFrame(laco); }; requestAnimationFrame(laco); }
+  const c = document.getElementById('cena'), g = c.getContext('2d'), palco = document.getElementById('palco'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let L, A, fundo, fogos;
+  const R = new Uint8Array(65536); { let n = 91; for (let i = 0; i < 65536; i++) { n = n * 16807 % 2147483647; R[i] = n >> 8; } }
+  const v = (x, y) => { const a = Math.floor(x), b = Math.floor(y), u = x - a, w = y - b, s = u * u * (3 - 2 * u), t = w * w * (3 - 2 * w), r = (i, j) => R[(i & 255) + ((j & 255) << 8)] / 255; return (r(a, b) * (1 - s) + r(a + 1, b) * s) * (1 - t) + (r(a, b + 1) * (1 - s) + r(a + 1, b + 1) * s) * t; }, fb = (x, y) => v(x, y) * .5 + v(x * 2 + 7, y * 2 + 3) * .28 + v(x * 4 + 1, y * 4 + 9) * .15 + v(x * 9, y * 9) * .07, lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  // Pedra em relevo: altura e cor de cada ponto viram luz vinda de cima, à esquerda
+  function relevo(w, h, f) { const k = document.createElement('canvas'); k.width = w; k.height = h; const q = k.getContext('2d'), I = q.createImageData(w, h), H = new Float32Array(w * h), C = new Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = f(x, y); C[y * w + x] = o; H[y * w + x] = o ? o[0] : 0; } for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, o = C[i]; if (!o) continue; const dx = H[i] - (x && C[i - 1] ? H[i - 1] : H[i]), dy = H[i] - (y && C[i - w] ? H[i - w] : H[i]), l = lim(1 + (dx + dy) * .16, .35, 1.75); I.data[i * 4] = o[1] * l; I.data[i * 4 + 1] = o[2] * l; I.data[i * 4 + 2] = o[3] * l; I.data[i * 4 + 3] = 255; } q.putImageData(I, 0, 0); return k; }
+  function corredor(cx, cy) {
+    const X = x => Math.abs(x - cx); return relevo(L, A, (x, y) => {
+      const d = X(x), Y = y - cy, n = fb(x / 34, y / 34), fino = v(x * .7, y * .7);
+      if (d > 135 && d < 225) { // colunas
+        const base = Y > 205, topo = Y < -240, m = 180, r = base ? 45 : topo ? 43 : 34; if (Math.abs(d - m) < r) { const t = (d - m) / r, luz = Math.sqrt(1 - t * t * .9), sulco = base || topo ? 0 : Math.abs(Math.sin(t * 11)) * 5, anel = base ? Math.sin(Y / 5) * 3 : 0, q = (72 + n * 46 + fino * 8) * (.45 + luz * .6); return [sulco + anel + n * 14, q * .96, q * .99, q * .88]; }
+      }
+      if (d < 146) { // passagem ao fundo, com arco e névoa
+        const teto = -92 - Math.sqrt(Math.max(0, 1 - (d / 118) ** 2)) * 46, dentro = d < 104 && Y > teto && Y < 175; if (dentro) { const z = lim(1 - d / 104), f = lim((Y + 150) / 320), q = 62 + z * 70 + n * 16; return [n * 3, q * (.78 + f * .1), q * .98, q * .9]; }
+        if (Y >= 150) { const p = (Y - 120) / 110, fx = (x - cx) / (Y - 60) * 9, fy = 260 / (Y - 100), j = Math.min(Math.abs(fx % 1.6), Math.abs(fy % .6) * 3), q = 84 + n * 48 - d * .12; return [(j < .06 ? -4 : 0) + n * 9, q * .93, q, q * .9 * lim(p + .7, .7, 1)]; }
+        const f = d > 104 ? (d - 104) / 6 : 3, q = 58 + n * 44; return [Math.min(5, f * 3) + n * 12, q * .95, q, q * .88];
+      }
+      const fil = Math.floor((Y + 1000) / 33), dx = d + (fil & 1 ? 34 : 0) + v(fil * 3, 1) * 12, bx = ((dx % 68) + 68) % 68, by = (Y + 1000) % 33, e = Math.min(bx, 68 - bx, by, 33 - by) + (n - .5) * 5, id = R[(Math.floor(dx / 68) * 7 + fil * 31) & 65535] / 255, som = lim((d - 205) / 70, .35, 1), q = (e < 1.8 ? 44 : 92 + id * 24 + n * 44 + fino * 10) * som; return [Math.min(6, e) + n * 20, q * 1.02, q * .98, q * .84];
+    });
+  }
+  const placa = () => { const w = 360, h = 200, r = 20; return relevo(w, h, (x, y) => { const ax = Math.max(0, Math.abs(x - w / 2 + .5) - w / 2 + r), ay = Math.max(0, Math.abs(y - h / 2 + .5) - h / 2 + r), e = r - Math.hypot(ax, ay) + 0, b = ax || ay ? Math.min(e, r) : Math.min(x, y, w - 1 - x, h - 1 - y); if (e < 0) return null; if (b < 3) return [0, 14, 14, 17]; const n = fb(x / 42 + 5, y / 26), k = b < 9 ? b * 1.5 : b < 12 ? 13 - (b - 9) * 2 : 8, q = 66 + n * 46 + v(x * .8, y * .8) * 7; return [k + Math.abs(n - .5) * 46, q * .97, q * .96, q * 1.13]; }); };
+  // Letras riscadas à mão em pedras soltas
+  const T = { P: [[[-7, 14], [-6, -14]], [[-6, -13], [6, -11], [8, -4], [2, 1], [-6, 2]]], R: [[[-7, 14], [-6, -14]], [[-6, -13], [6, -11], [7, -4], [-5, 1], [8, 14]]], I: [[[0, -14], [-1, 14]]], M: [[[-10, 14], [-7, -13], [0, 5], [8, -13], [10, 14]]], O: [[[2, -13], [-8, -6], [-8, 7], [0, 13], [8, 6], [8, -6], [1, -13]]], S: [[[8, -11], [-2, -13], [-7, -6], [6, 3], [6, 10], [-3, 13], [-8, 9]]], C: [[[8, -10], [-1, -13], [-8, -3], [-6, 9], [2, 13], [9, 8]]], A: [[[-9, 14], [0, -14], [9, 14]], [[-6, 4], [6, 3]]], E: [[[8, -12], [-6, -13], [-7, 13], [8, 12]], [[-6, 0], [5, -1]]] };
+  function pedra(o, l, x, y, i) { const w = 50 + (i * 37 % 9), h = 60 + (i * 53 % 13), k = relevo(w + 8, h + 8, (a, b) => { const X = (a - w / 2 - 4) / (w / 2), Y = (b - h / 2 - 4) / (h / 2), an = Math.atan2(Y, X), r = Math.pow(Math.abs(X) ** 2.7 + Math.abs(Y) ** 2.7, 1 / 2.7) / (.95 + .06 * Math.sin(an * 3 + i * 2)); if (r > 1) return null; if (r > .92) return [0, 12, 12, 16]; const n = fb(a / 15 + i * 9, b / 15), q = 108 + n * 62; return [Math.sqrt(1 - r * r) * 24 + n * 13, q * .95, q * .97, q * 1.1]; }); o.save(); o.translate(x, y); o.rotate((i * 29 % 11 - 5) * .025); o.drawImage(k, -w / 2 - 4, -h / 2 - 4); o.strokeStyle = '#121217'; o.lineCap = o.lineJoin = 'round'; o.lineWidth = 6.5; for (const t of T[l]) { o.beginPath(); t.forEach((p, j) => j ? o.lineTo(p[0], p[1]) : o.moveTo(p[0], p[1])); o.stroke(); } o.restore(); }
+  function letreiro(o, cx, cy) {
+    [...'PRIMO'].forEach((l, i) => pedra(o, l, cx - 190 + i * 53, cy - 207 + [4, -3, 2, -2, 5][i], i + 1));
+    o.save(); o.translate(cx - 150, cy - 128); o.rotate(-.21); o.lineJoin = 'round'; const m = o.createLinearGradient(0, -9, 0, 9); m.addColorStop(0, '#d9dbe4'); m.addColorStop(.5, '#8f92a2'); m.addColorStop(.52, '#5d606e'); m.addColorStop(1, '#9da0ae'); o.fillStyle = m; o.strokeStyle = '#0f0f12'; o.lineWidth = 3; o.beginPath(); o.moveTo(34, -8); o.lineTo(300, -5); o.lineTo(326, 0); o.lineTo(300, 5); o.lineTo(34, 8); o.closePath(); o.fill(); o.stroke();
+    const d = o.createLinearGradient(0, -30, 0, 30); d.addColorStop(0, '#fff06a'); d.addColorStop(.5, '#c79a12'); d.addColorStop(1, '#6d4a05'); o.fillStyle = '#4a2f12'; o.beginPath(); o.rect(-32, -7, 60, 14); o.fill(); o.stroke(); o.strokeStyle = '#8f6a2c'; o.lineWidth = 2; for (let i = -26; i < 26; i += 9) { o.beginPath(); o.moveTo(i, -6); o.lineTo(i + 6, 6); o.stroke(); } o.strokeStyle = '#0f0f12'; o.lineWidth = 3; o.fillStyle = d; o.beginPath(); o.moveTo(24, -30); o.quadraticCurveTo(42, -22, 38, 0); o.quadraticCurveTo(42, 22, 24, 30); o.quadraticCurveTo(16, 12, 24, 0); o.quadraticCurveTo(16, -12, 24, -30); o.fill(); o.stroke(); o.beginPath(); o.arc(-38, 0, 10, 0, 7); o.fill(); o.stroke(); o.restore();
+    [...'SCAPE'].forEach((l, i) => pedra(o, l, cx - 24 + i * 53, cy - 128 + [3, -4, 1, -3, 4][i], i + 7));
+  }
+  function braseiro(o, x, y) { const m = (a, b, k = 1) => { const q = o.createLinearGradient(a, 0, b, 0); q.addColorStop(0, '#3c3c38'); q.addColorStop(.3, '#c9c9bf'); q.addColorStop(.55, '#77776f'); q.addColorStop(1, '#262624'); return q; }; o.strokeStyle = '#161614'; o.lineWidth = 2; o.fillStyle = m(x - 11, x + 11); o.beginPath(); o.rect(x - 10, y + 40, 20, A); o.fill(); o.stroke(); o.strokeStyle = 'rgba(20,20,18,.75)'; for (let i = y + 44; i < A + 20; i += 7) { o.beginPath(); o.moveTo(x - 10, i + 6); o.quadraticCurveTo(x, i + 6, x + 10, i - 3); o.stroke(); } o.lineWidth = 5; for (const k of [-1, 1]) { o.strokeStyle = '#1b1b19'; o.lineWidth = 7; o.beginPath(); o.moveTo(x + k * 44, y + 12); o.bezierCurveTo(x + k * 62, y + 70, x + k * 14, y + 60, x + k * 10, y + 120); o.stroke(); o.strokeStyle = '#8d8d84'; o.lineWidth = 3; o.stroke(); } o.strokeStyle = '#161614'; o.lineWidth = 2; o.fillStyle = m(x - 50, x + 50); o.beginPath(); o.moveTo(x - 50, y); o.bezierCurveTo(x - 46, y + 52, x + 46, y + 52, x + 50, y); o.closePath(); o.fill(); o.stroke(); o.beginPath(); o.ellipse(x, y, 51, 7, 0, 0, 7); o.fillStyle = '#2a1408'; o.fill(); o.strokeStyle = '#a5a59b'; o.stroke(); }
+  // Fogo em pontos, como nos jogos da época
+  const FW = 52, FH = 80, cor = Array.from({ length: 37 }, (_, i) => { const t = i / 36; return [lim(t * 2.6) * 255, lim(t * 1.75 - .42) * 235, lim(t * 3 - 2.35) * 170, lim((i - 4) / 13) * 235]; });
+  function fogo(x, y) { const k = document.createElement('canvas'); k.width = FW; k.height = FH; const q = k.getContext('2d'); return { x, y, k, q, I: q.createImageData(FW, FH), C: new Uint8Array(FW * FH) }; }
+  let hora = 0;
+  function queima(f) { const { I } = f, z = hora + (f.x > 200 ? 90 : 0); for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) { const u = y / (FH - 1), d = Math.abs(x - FW / 2 + (v(9, y / 13 + z * .16) - .5) * 15 * (1 - u)) / (FW / 2), n = v(x / 7.5, y / 13 + z * .24) * .66 + v(x / 3.4 + 40, y / 6 + z * .42) * .34, t = u * 1.02 + (n - .5) * 1.75 - d * d * (1.2 - u * .55) + .12, p = cor[Math.round(lim(t) * 36)], i = (y * FW + x) * 4; I.data[i] = p[0]; I.data[i + 1] = p[1]; I.data[i + 2] = p[2]; I.data[i + 3] = p[3] * lim(y / 8); } f.q.putImageData(I, 0, 0); }
+  function monta() {
+    const W = innerWidth, H = innerHeight, k = Math.min(W / (W < 760 ? 372 : 765), H / 503); L = c.width = Math.max(2, Math.round(W / k)); A = c.height = Math.max(2, Math.round(H / k)); const cx = Math.round(L / 2), cy = Math.round(A / 2); fundo = corredor(cx, cy); const o = fundo.getContext('2d'), n = o.createRadialGradient(cx, cy + 60, 10, cx, cy + 60, 190); n.addColorStop(0, 'rgba(190,220,205,.55)'); n.addColorStop(1, 'rgba(190,220,205,0)'); o.fillStyle = n; o.fillRect(0, 0, L, A); const bx = Math.min(335, Math.max(330, 0)); fogos = [];
+    for (const s of [-1, 1]) { const x = cx + s * bx, h = o.createRadialGradient(x, cy - 40, 5, x, cy - 40, 170); h.addColorStop(0, 'rgba(255,150,50,.34)'); h.addColorStop(1, 'rgba(255,110,20,0)'); o.fillStyle = h; o.fillRect(0, 0, L, A); braseiro(o, x, cy + 15); fogos.push(fogo(x - FW, cy + 18 - FH * 2)); }
+    const est = L < 460 ? L / 470 : 1; o.save(); o.translate(cx, cy - 84); o.scale(est, est); o.translate(-cx, -cy + 84); letreiro(o, cx + 2, cy); o.restore(); o.drawImage(placa(), cx - 180, cy - 80); palco.style.transform = `scale(${k}) translate(-180px,-80px)`;
+  }
+  const passo = () => { hora++; g.imageSmoothingEnabled = false; g.drawImage(fundo, 0, 0); for (const f of fogos) { queima(f); g.drawImage(f.k, f.x, f.y, FW * 2, FH * 2); } };
+  monta(); passo(); let esp; addEventListener('resize', () => { if (!c.isConnected) return; clearTimeout(esp); esp = setTimeout(() => { monta(); passo(); }, 120); });
+  if (!calmo) { let u = 0; const laco = t => { if (!c.isConnected) return; if (t - u > 45) { u = t; passo(); } requestAnimationFrame(laco); }; requestAnimationFrame(laco); }
+})();
+// Música própria da entrada: alaúde e flauta em ré menor, começa no primeiro clique
+(() => {
+  const b = document.getElementById('som'); let on = true, ac, sai, t0 = 0, i = 0, rel; try { on = localStorage.getItem('primoscape-som') !== 'nao'; } catch (e) { }
+  const BX = [[38, 45, 50, 53], [36, 43, 48, 52], [34, 41, 46, 50], [33, 40, 45, 49], [38, 45, 50, 53], [41, 48, 53, 57], [43, 50, 55, 58], [33, 45, 49, 52]], ML = [[69, 3], [67, 1], [65, 2], [64, 2], [67, 3], [65, 1], [64, 2], [60, 2], [62, 3], [65, 1], [70, 2], [69, 2], [69, 4], [64, 4], [69, 2], [74, 2], [72, 1], [70, 1], [69, 2], [72, 3], [70, 1], [69, 2], [65, 2], [67, 2], [70, 2], [69, 1], [67, 1], [65, 2], [64, 4], [61, 2], [64, 2]], C = .29, hz = n => 440 * 2 ** ((n - 69) / 12);
+  const nota = (n, t, d, tipo, vol, at) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = tipo; o.frequency.value = hz(n); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(vol, t + at); a.gain.exponentialRampToValueAtTime(.0004, t + d); o.connect(a).connect(sai); o.start(t); o.stop(t + d + .05); };
+  const volta = () => { if (!b.isConnected) { clearInterval(rel); if (ac.state !== "closed") ac.close(); return; } while (t0 < ac.currentTime + 1.5) { const c = BX[i % 8]; [0, 1, 2, 3, 2, 1, 2, 3].forEach((k, j) => nota(c[k] + 12, t0 + j * C, 1.1, 'triangle', .1, .006)); nota(c[0], t0, 2.2, 'sine', .16, .01); if (i % 16 === 0) { let t = t0; for (const [n, d] of ML) { nota(n, t, d * C * 1.15, 'sine', .11, .05); nota(n + 12, t, d * C, 'sine', .02, .05); t += d * C; } } t0 += 8 * C; i++; } };
+  const liga = () => { if (!on || ac) return; ac = new AudioContext(); sai = ac.createGain(); sai.gain.value = .55; const e = ac.createDelay(), r = ac.createGain(); e.delayTime.value = .23; r.gain.value = .28; sai.connect(ac.destination); sai.connect(e).connect(r).connect(e); r.connect(ac.destination); t0 = ac.currentTime + .15; volta(); rel = setInterval(volta, 400); };
+  const mostra = () => { b.textContent = 'Música: ' + (on ? 'ligada' : 'desligada'); b.setAttribute('aria-pressed', on); }; mostra(); b.onclick = () => { on = !on; mostra(); try { localStorage.setItem('primoscape-som', on ? 'sim' : 'nao'); } catch (e) { } if (ac) on ? ac.resume() : ac.suspend(); else liga(); }; for (const t of ['pointerdown', 'keydown']) document.getElementById('palco').addEventListener(t, liga);
+  const q = i => document.getElementById(i); q('tenho').onclick = () => { q('ola').hidden = true; q('f').hidden = false; q('n').focus(); }; q('volta').onclick = () => { q('f').hidden = true; q('ola').hidden = false; }; q('novo').onclick = () => { q('dica').textContent = 'Só entra quem foi convidado. Peça nome e senha a quem te mandou o link.'; };
 })();
 (() => {
   const q = i => document.getElementById(i), de = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), aviso = t => { q('aviso').textContent = t; };
@@ -57,7 +98,7 @@ button{display:block;width:170px;margin:16px auto 0;padding:11px;border:2px soli
       const chave = await Promise.any(contas.map(tenta)).catch(() => null); if (!chave) { aviso('Nome ou senha errados.'); q('b').disabled = false; q('s').select(); return; }
       aviso('Carregando o jogo...'); const dado = new Uint8Array(await (await pega('jogo.bin')).arrayBuffer()), k = await crypto.subtle.importKey('raw', chave, 'AES-GCM', false, ['decrypt']);
       const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: dado.subarray(0, 12) }, k, dado.subarray(12)), html = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-      window.JOGADOR = nome; document.open(); document.write(html); document.close();
+      for (const i of ['som', 'cena']) q(i).remove(); window.JOGADOR = nome; document.open(); document.write(html); document.close();
     } catch (x) { aviso(x.message === 'rede' || x instanceof TypeError ? 'Não consegui baixar o jogo. Confira a internet e tente de novo.' : 'Não consegui abrir o jogo neste navegador. Use o Chrome ou o Edge atualizados.'); q('b').disabled = false; }
   };
 })();
